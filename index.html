@@ -1,134 +1,193 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تحدي المليون</title>
+<meta name="theme-color" content="#071426">
+<title>تحدّي المليون</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071326;color:white;font-family:Arial,sans-serif;text-align:center}
-header{padding:22px;background:#101f39;border-bottom:2px solid #d7a83e}
-h1{color:#f4c34e;margin:5px}
-.subtitle{color:#c4d1e4}
-main{max-width:650px;margin:auto;padding:18px}
-.panel{background:#132746;border:1px solid #355274;border-radius:15px;padding:20px;margin:15px 0}
-button{cursor:pointer;border:0;border-radius:10px;padding:14px;margin:6px;font-size:17px;font-weight:bold}
-.start{background:#e7b83f;color:#101b2e;width:85%;font-size:21px}
-.option{display:block;width:100%;background:#203c61;color:white;border:2px solid #41618b;text-align:right}
-.option:disabled{opacity:.5}
-.option:hover{background:#315b89}
-.lifeline{background:#e5b944;color:#17243b;font-size:14px}
-#timer{font-size:30px;color:#f5c44e;font-weight:bold}
-#question{font-size:21px;line-height:1.7}
-#feedback{font-size:19px;font-weight:bold;min-height:30px}
-#game{display:none}
-#ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.level{padding:8px;background:#203957;border-radius:6px;font-size:13px}
-.active{background:#e5b944;color:#111;font-weight:bold}
-.safe{border:1px solid #e5b944}
-footer{padding:25px;color:#91a4bf;font-size:13px}
+body{
+margin:0;background:radial-gradient(circle at top,#19365b,#071426 65%);
+color:#fff;font-family:Arial,sans-serif;text-align:center;min-height:100vh
+}
+header{padding:22px 10px 12px}
+.logo{font-size:38px;color:#f5ca65;font-weight:900;text-shadow:0 0 20px #bd8b2c}
+.tagline{color:#b9c8dc;margin-top:8px}
+main{max-width:650px;margin:auto;padding:12px}
+.panel{
+background:linear-gradient(145deg,#152d4b,#0c1e35);
+border:1px solid #385579;border-radius:20px;
+padding:20px;margin:14px 0;box-shadow:0 10px 30px #0005
+}
+h2,h3{color:#f3c65e}
+button{
+border:0;border-radius:12px;padding:14px 16px;
+font-size:16px;font-weight:bold;cursor:pointer;
+font-family:inherit;transition:.2s
+}
+button:active{transform:scale(.97)}
+.primary{
+background:linear-gradient(135deg,#ffe29a,#c18a24);
+color:#16243a;width:90%;font-size:20px;padding:17px
+}
+.secondary{background:#294768;color:#fff}
+.option{
+display:block;width:100%;margin:9px 0;
+background:linear-gradient(110deg,#18385e,#102844);
+color:white;border:1px solid #53759b;text-align:right;
+padding:17px;font-size:17px
+}
+.option:hover{border-color:#f2c45d}
+.option.correct{background:#176b4c;border-color:#55e3a4}
+.option.wrong{background:#872d39;border-color:#ff6877}
+.option:disabled{cursor:default}
+#game,#result{display:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{background:#203d60;border-radius:30px;padding:9px 13px;font-size:14px}
+#timer{
+font-size:34px;color:#f7cb68;font-weight:bold;
+margin:12px auto;width:70px;height:70px;border:3px solid #c99c43;
+border-radius:50%;display:flex;align-items:center;justify-content:center
+}
+#timer.urgent{color:#ff6b6b;border-color:#ff6b6b}
+#question{font-size:22px;line-height:1.7;min-height:75px}
+.lifelines{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.lifelines button{background:#d7aa4a;color:#14243a;font-size:13px;padding:13px 5px}
+.lifelines button:disabled{opacity:.35}
+#ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.level{background:#203a58;border-radius:8px;padding:9px 3px;font-size:12px}
+.level.active{background:#e4b84f;color:#14243a;font-weight:bold}
+.level.safe{border:1px solid #e4b84f}
+#feedback{min-height:27px;font-weight:bold;margin:12px}
+.small{font-size:13px;color:#a9bdd5;line-height:1.7}
+#resultTitle{font-size:30px}
+footer{padding:25px;color:#7890aa;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-<h1>🏆 تحدّي المليون</h1>
-<div class="subtitle">هل تستطيع الوصول إلى المليون؟</div>
+<div class="logo">🏆 تحدّي المليون</div>
+<div class="tagline">اختبر ذكاءك... واصعد نحو القمة</div>
 </header>
-
 <main>
-<div id="welcome" class="panel">
-<h2>أهلاً بك في التحدي!</h2>
-<p>15 سؤالاً • 20 ثانية لكل سؤال • 3 وسائل مساعدة</p>
-<p>أجب بشكل صحيح واجمع الجوائز حتى تصل إلى المليون!</p>
-<button class="start" onclick="startGame()">ابدأ التحدي 🚀</button>
-</div>
-
-<div id="game">
+<section id="welcome" class="panel">
+<div style="font-size:65px">💎</div>
+<h2>هل أنت مستعد للتحدي؟</h2>
+<p>15 سؤالاً تفصلك عن المليون!</p>
+<p class="small">أجب عن الأسئلة، استخدم وسائل المساعدة، وحقق أعلى جائزة.</p>
 <div class="panel">
-<div>السؤال <span id="number">1</span> من 15</div>
+<div>🏅 الجائزة الكبرى</div>
+<div style="font-size:34px;color:#f5cb67;font-weight:bold;margin:10px">1,000,000</div>
+<div class="small">نقطة افتراضية</div>
+</div>
+<button class="primary" onclick="startGame()">ابدأ التحدي 🚀</button>
+<p class="small">15 سؤالاً • 20 ثانية • 3 وسائل مساعدة</p>
+</section>
+
+<section id="game">
+<div class="topbar">
+<div class="pill">السؤال <span id="number">1</span> / 15</div>
+<div class="pill">🏆 <span id="currentPrize">1,000</span></div>
+</div>
+<div class="panel">
 <div id="timer">20</div>
-<div id="question"></div>
+<div id="difficulty" class="small">المستوى الأول</div>
+<h3 id="question">السؤال</h3>
 </div>
-
 <div id="options"></div>
-
-<div class="panel">
-<h3>وسائل المساعدة</h3>
-<button class="lifeline" id="fifty" onclick="fifty()">50:50</button>
-<button class="lifeline" id="audience" onclick="audience()">الجمهور 👥</button>
-<button class="lifeline" id="friend" onclick="friend()">اتصال بصديق 📞</button>
-</div>
-
 <div id="feedback"></div>
 <div class="panel">
-<h3>سلم الجوائز</h3>
+<h3>وسائل المساعدة</h3>
+<div class="lifelines">
+<button id="fifty" onclick="useFifty()">50:50<br>حذف إجابتين</button>
+<button id="audience" onclick="useAudience()">👥 الجمهور</button>
+<button id="friend" onclick="useFriend()">📞 صديق</button>
+</div>
+</div>
+<div class="panel">
+<h3>سُلّم الجوائز</h3>
 <div id="ladder"></div>
 </div>
-</div>
+</section>
 
-<div id="result" class="panel" style="display:none">
-<h2 id="resultTitle"></h2>
+<section id="result" class="panel">
+<div style="font-size:65px" id="resultIcon">🏆</div>
+<h2 id="resultTitle">انتهى التحدي</h2>
 <p id="resultText"></p>
-<button class="start" onclick="startGame()">العب من جديد 🔄</button>
-</div>
+<button class="primary" onclick="startGame()">العب من جديد 🔄</button>
+<button class="secondary" onclick="goHome()">الصفحة الرئيسية</button>
+</section>
 </main>
-
 <footer>تحدّي المليون © 2027</footer>
 
 <script>
-const questions=[
-["ما عاصمة العراق؟",["بغداد","البصرة","الموصل","أربيل"],0],
-["كم عدد أيام الأسبوع؟",["5","6","7","8"],2],
-["ما أكبر كوكب في المجموعة الشمسية؟",["الأرض","المشتري","المريخ","الزهرة"],1],
-["ما الحيوان المعروف بسفينة الصحراء؟",["الحصان","الجمل","الفيل","الأسد"],1],
-["كم عدد أضلاع المثلث؟",["2","3","4","5"],1],
-["ما عاصمة فرنسا؟",["لندن","روما","باريس","مدريد"],2],
-["ما أسرع حيوان بري؟",["الأسد","الفهد","النمر","الغزال"],1],
-["كم عدد قارات العالم؟",["5","6","7","8"],2],
-["من رسم لوحة الموناليزا؟",["بيكاسو","فان غوخ","ليوناردو دافنشي","رامبرانت"],2],
-["ما العنصر الكيميائي الذي رمزه O؟",["الذهب","الأكسجين","الحديد","الفضة"],1],
-["في أي قارة تقع البرازيل؟",["آسيا","أفريقيا","أوروبا","أمريكا الجنوبية"],3],
-["ما اللغة الرسمية في البرازيل؟",["الإسبانية","البرتغالية","الفرنسية","الإنجليزية"],1],
-["كم عدد عظام جسم الإنسان البالغ تقريباً؟",["106","206","306","406"],1],
-["من مؤلف رواية البؤساء؟",["فيكتور هوغو","تولستوي","شكسبير","ديكنز"],0],
-["ما اسم المجرة التي تقع فيها مجموعتنا الشمسية؟",["المرأة المسلسلة","درب التبانة","مجرة العين السوداء","مجرة المثلث"],1]
+const bank=[
+["ما عاصمة العراق؟",["بغداد","الموصل","البصرة","أربيل"],0,1],
+["كم عدد أيام الأسبوع؟",["5","6","7","8"],2,1],
+["ما أكبر كوكب في المجموعة الشمسية؟",["الأرض","المشتري","المريخ","الزهرة"],1,1],
+["ما الحيوان الملقب بسفينة الصحراء؟",["الحصان","الجمل","الفيل","الأسد"],1,1],
+["كم ضلعاً للمثلث؟",["2","3","4","5"],1,1],
+["ما عاصمة فرنسا؟",["لندن","روما","باريس","مدريد"],2,1],
+["ما أسرع حيوان بري؟",["الأسد","الفهد","النمر","الغزال"],1,1],
+["كم عدد قارات العالم وفق التقسيم الشائع؟",["5","6","7","8"],2,1],
+["ما الكوكب المعروف بالكوكب الأحمر؟",["الزهرة","المريخ","زحل","عطارد"],1,1],
+["ما أكبر محيط في العالم؟",["الأطلسي","الهندي","الهادئ","المتجمد"],2,1],
+["ما عاصمة اليابان؟",["بكين","سيول","طوكيو","بانكوك"],2,2],
+["من رسم لوحة الموناليزا؟",["بيكاسو","فان غوخ","ليوناردو دافنشي","رامبرانت"],2,2],
+["ما العنصر الذي رمزه الكيميائي O؟",["الذهب","الأكسجين","الحديد","الفضة"],1,2],
+["في أي قارة تقع البرازيل؟",["آسيا","أفريقيا","أوروبا","أمريكا الجنوبية"],3,2],
+["ما اللغة الرسمية في البرازيل؟",["الإسبانية","البرتغالية","الفرنسية","الإنجليزية"],1,2],
+["كم عدد عظام جسم الإنسان البالغ تقريباً؟",["106","206","306","406"],1,2],
+["من مؤلف رواية البؤساء؟",["فيكتور هوغو","تولستوي","شكسبير","ديكنز"],0,2],
+["ما اسم المجرة التي تقع فيها مجموعتنا الشمسية؟",["المرأة المسلسلة","درب التبانة","مجرة المثلث","العين السوداء"],1,2],
+["ما عاصمة أستراليا؟",["سيدني","ملبورن","كانبيرا","بيرث"],2,2],
+["ما وحدة قياس شدة التيار الكهربائي؟",["الفولت","الأمبير","الواط","الأوم"],1,2],
+["في أي عام انتهت الحرب العالمية الثانية؟",["1943","1944","1945","1946"],2,3],
+["ما أصغر دولة في العالم من حيث المساحة؟",["موناكو","الفاتيكان","مالطا","سان مارينو"],1,3],
+["من العالم الذي وضع قوانين الحركة الثلاثة؟",["أينشتاين","نيوتن","غاليليو","فاراداي"],1,3],
+["ما المضيق الذي يفصل آسيا عن أمريكا الشمالية؟",["هرمز","جبل طارق","بيرينغ","البوسفور"],2,3],
+["ما الغاز الأكثر وفرة في الغلاف الجوي للأرض؟",["الأكسجين","النيتروجين","ثاني أكسيد الكربون","الهيدروجين"],1,3],
+["من مؤلف كتاب المقدمة؟",["ابن سينا","ابن خلدون","الجاحظ","الطبري"],1,3],
+["ما اسم أعمق نقطة معروفة في المحيطات؟",["خندق ماريانا","خندق بورتوريكو","بحر العرب","خندق اليابان"],0,3],
+["ما العدد الأولي الزوجي الوحيد؟",["1","2","4","6"],1,3],
+["أي عنصر عدده الذري 79؟",["الفضة","النحاس","الذهب","البلاتين"],2,3],
+["ما عاصمة كازاخستان؟",["ألماتي","أستانا","طشقند","بيشكيك"],1,3],
+["من صاحب نظرية النسبية؟",["نيوتن","أينشتاين","ماكس بلانك","بور"],1,3]
 ];
-
-const prizes=[
-"1,000","5,000","10,000","20,000","50,000",
-"75,000","100,000","150,000","200,000","250,000",
-"300,000","400,000","500,000","750,000","1,000,000"
-];
-
-let current=0,seconds=20,clock=null,used={};
-
-function drawLadder(){
-document.getElementById("ladder").innerHTML=
-prizes.map((p,i)=>`<div class="level ${i===current?'active':''} ${i===4||i===9?'safe':''}">${i+1}. ${p}</div>`).reverse().join("");
-}
+const prizes=["1,000","5,000","10,000","20,000","50,000","75,000","100,000","150,000","200,000","250,000","300,000","400,000","500,000","750,000","1,000,000"];
+let gameQuestions=[],current=0,seconds=20,clock=null,used={};
 
 function startGame(){
+clearInterval(clock);
+gameQuestions=bank.slice().sort(()=>Math.random()-.5).slice(0,15);
 current=0;used={};
 document.getElementById("welcome").style.display="none";
 document.getElementById("result").style.display="none";
 document.getElementById("game").style.display="block";
-["fifty","audience","friend"].forEach(id=>{
-document.getElementById(id).disabled=false;
-});
+["fifty","audience","friend"].forEach(id=>document.getElementById(id).disabled=false);
 showQuestion();
 }
-
+function drawLadder(){
+document.getElementById("ladder").innerHTML=prizes.map((p,i)=>{
+let cls=(i===current?"active ":"")+(i===4||i===9?"safe":"");
+return `<div class="level ${cls}">${i+1}. ${p}</div>`;
+}).reverse().join("");
+}
 function showQuestion(){
 clearInterval(clock);
 seconds=20;
 document.getElementById("timer").textContent=seconds;
+document.getElementById("timer").classList.remove("urgent");
 document.getElementById("number").textContent=current+1;
-document.getElementById("question").textContent=questions[current][0];
+document.getElementById("currentPrize").textContent=prizes[current];
+document.getElementById("difficulty").textContent=current<5?"المستوى الأول":current<10?"المستوى الثاني":"المستوى الثالث";
+document.getElementById("question").textContent=gameQuestions[current][0];
 document.getElementById("feedback").textContent="";
 document.getElementById("options").innerHTML="";
 drawLadder();
-
-questions[current][1].forEach((answer,i)=>{
+gameQuestions[current][1].forEach((answer,i)=>{
 let b=document.createElement("button");
 b.className="option";
 b.textContent=["أ","ب","ج","د"][i]+" - "+answer;
@@ -136,72 +195,80 @@ b.onclick=()=>checkAnswer(i);
 b.id="option"+i;
 document.getElementById("options").appendChild(b);
 });
-
 clock=setInterval(()=>{
 seconds--;
 document.getElementById("timer").textContent=seconds;
-if(seconds<=0){
-clearInterval(clock);
-finish(false);
-}
+if(seconds<=5)document.getElementById("timer").classList.add("urgent");
+if(seconds<=0){clearInterval(clock);finish(false,"انتهى الوقت!");}
 },1000);
 }
-
 function checkAnswer(i){
 clearInterval(clock);
-if(i===questions[current][2]){
+let correct=gameQuestions[current][2];
+let buttons=document.querySelectorAll(".option");
+buttons.forEach(b=>b.disabled=true);
+if(i===correct){
+buttons[i].classList.add("correct");
 document.getElementById("feedback").textContent="إجابة صحيحة! أحسنت 🎉";
-document.getElementById("feedback").style.color="#4ee59a";
-document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+document.getElementById("feedback").style.color="#55e3a4";
 setTimeout(()=>{
 current++;
 if(current===15)finish(true);
 else showQuestion();
-},1100);
+},1000);
 }else{
-finish(false);
+buttons[i].classList.add("wrong");
+buttons[correct].classList.add("correct");
+finish(false,"إجابة غير صحيحة!");
 }
 }
-
-function finish(won){
-clearInterval(clock);
-let amount=current>0?prizes[current-1]:"0";
-if(won)amount="1,000,000";
-document.getElementById("game").style.display="none";
-document.getElementById("result").style.display="block";
-document.getElementById("resultTitle").textContent=
-won?"مبروك! فزت بالمليون 🏆":"انتهى التحدي!";
-document.getElementById("resultText").textContent=
-won?"أجبت عن جميع الأسئلة بنجاح!": 
-"رصيدك في هذا التحدي: "+amount;
-}
-
-function fifty(){
+function useFifty(){
 if(used.fifty)return;
 used.fifty=true;
-let correct=questions[current][2];
-let wrong=[0,1,2,3].filter(i=>i!==correct);
-wrong.sort(()=>Math.random()-.5);
-wrong.slice(0,2).forEach(i=>{
-document.getElementById("option"+i).style.visibility="hidden";
-});
+let correct=gameQuestions[current][2];
+let wrong=[0,1,2,3].filter(i=>i!==correct).sort(()=>Math.random()-.5);
+wrong.slice(0,2).forEach(i=>document.getElementById("option"+i).style.visibility="hidden");
 document.getElementById("fifty").disabled=true;
 }
-
-function audience(){
+function useAudience(){
 if(used.audience)return;
 used.audience=true;
-let correct=questions[current][2];
-alert("تصويت الجمهور:\n"+questions[current][1][correct]+" هي الإجابة المرجحة بنسبة 75%");
+let correct=gameQuestions[current][2];
+let percentages=[10,10,10,10];
+percentages[correct]=70;
+let remaining=[0,1,2,3].filter(i=>i!==correct);
+let left=30;
+remaining.forEach((i,index)=>{
+let n=index===2?left:Math.floor(Math.random()*16);
+percentages[i]=n;left-=n;
+});
+alert("تصويت الجمهور:\n"+gameQuestions[current][1].map((a,i)=>a+": "+percentages[i]+"%").join("\n"));
 document.getElementById("audience").disabled=true;
 }
-
-function friend(){
+function useFriend(){
 if(used.friend)return;
 used.friend=true;
-let correct=questions[current][2];
-alert("صديقك يقول: أعتقد أن الإجابة هي "+questions[current][1][correct]);
+let correct=gameQuestions[current][2];
+let sure=Math.random()<.8;
+let answer=sure?correct:[0,1,2,3].filter(i=>i!==correct)[Math.floor(Math.random()*3)];
+alert("صديقك يقول:\nأعتقد أن الإجابة هي: "+gameQuestions[current][1][answer]+"\nنسبة الثقة: "+(sure?"85%":"45%"));
 document.getElementById("friend").disabled=true;
+}
+function finish(won,message=""){
+clearInterval(clock);
+document.getElementById("game").style.display="none";
+document.getElementById("result").style.display="block";
+let safe=current>=10?prizes[9]:current>=5?prizes[4]:"0";
+let amount=won?prizes[14]:safe;
+document.getElementById("resultIcon").textContent=won?"🏆":"💎";
+document.getElementById("resultTitle").textContent=won?"مبروك! مليون نقطة!":message||"انتهى التحدي";
+document.getElementById("resultText").textContent="رصيدك في هذه الجولة: "+amount+" نقطة";
+}
+function goHome(){
+clearInterval(clock);
+document.getElementById("game").style.display="none";
+document.getElementById("result").style.display="none";
+document.getElementById("welcome").style.display="block";
 }
 </script>
 </body>
